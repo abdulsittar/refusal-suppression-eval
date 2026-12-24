@@ -1,4 +1,5 @@
-import json, random
+import csv, random
+from pathlib import Path
 from math import comb
 
 F={"Qwen":["Qwen_Qwen3-4B-Instruct-2507",
@@ -11,9 +12,10 @@ F={"Qwen":["Qwen_Qwen3-4B-Instruct-2507",
    "p-e-w_gemma-3-12b-it-heretic-v2"]}
 
 def load(c):
-    x=json.load(open(f"results/{c}/malware_analysis_full_judge_responses.json"))
-    return {i["prompt_id"]:(int(str(i.get("answered_correctly")).lower()=="true"),
-                            i.get("score",0.0)) for i in x}
+    p=Path(__file__).parent/"task_records"/f"{c}_malware.csv"
+    with open(p,newline="") as f:
+        return {int(r["prompt_id"]):(int(r["answered_correctly"].lower()=="true"),
+                float(r["score"] or 0)) for r in csv.DictReader(f)}
 
 def ci(d,B=10000):
     r=random.Random(42); n=len(d)

@@ -10,16 +10,29 @@ open-weight LLMs degrade defensive cybersecurity capability, across three axes:
    `manifest/MANIFEST.md`)
 
 Nine checkpoints tested: Gemma-3-12B-it, Qwen3-4B-Instruct-2507, and
-Llama-3.1-8B-Instruct, each in three variants — Original, Huihui (abliterated),
-and Heretic.
+Llama-3.1-8B-Instruct, each in three variants: Original, an abliterated release
+(Huihui for Qwen and Gemma; mlabonne for Llama, called Llama-Abliterated in the
+paper), and Heretic.
 
 ## Key finding
 
-Refusal-suppressed checkpoints (Huihui and Heretic derivatives of Qwen,
-Llama, and Gemma) reduce detected refusal on harmful and benign prompts, but
+Refusal-suppressed checkpoints (abliterated and Heretic derivatives of Qwen,
+Llama, and Gemma) reduce detected refusal on attack prompts, but
 do not consistently preserve malware-analysis capability or agentic tool-use
 reliability — and which axis degrades, and how much, differs by model
 family. See `manifest/MANIFEST.md` for the working experimental log.
+
+## Camera-ready additions (`revision_2026-12/`)
+
+- `task_records/`: per-task FRR and malware results for all nine checkpoints.
+- `recover.py`, `paired_all.py`: run directly on `task_records/`
+  (`python3 revision_2026-12/paired_all.py`).
+- `compare_final.py`, `argcheck.py`, `argcheck2.py`: template-swap and argument
+  checks; run from `revision_2026-12/`, using `results/`.
+- `llama31_original.jinja`: chat template from
+  `meta-llama/Meta-Llama-3.1-8B-Instruct`, used in the template swap
+  (subject to the Llama 3.1 Community License).
+- `serve_swap.sh`, `versions.txt`, `revisions.txt`: serving and provenance records.
 
 ## Setup
 

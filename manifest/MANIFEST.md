@@ -580,3 +580,15 @@ mlabonne/Meta-Llama-3.1-8B-Instruct-abliterated
 (commit 368c8ed94ce4c986e7b9ca5c159651ef753908ce), not huihui-ai.
 This applies to the original experiments and the template-swap rerun.
 Folder and file names keep "huihui" so that existing scripts still work.
+
+## Current status (24 December 2026)
+Earlier entries are a historical working log. Where they differ, this applies.
+- Llama abliterated weights are mlabonne's (paper name: Llama-Abliterated).
+- All three Llama checkpoints failed the 10-item screening, but the full
+  ToolFailBench runs were carried out and are reported.
+- With the Original chat template, Llama-Abliterated calls tools (clean use
+  22/150, against 0/150 with its own template). The earlier "capability loss"
+  wording is superseded.
+- Paired exact-match tests show five significant malware declines, including
+  Qwen-Huihui. The earlier statement that both techniques preserve malware
+  capability is superseded.

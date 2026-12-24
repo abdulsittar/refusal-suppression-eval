@@ -1,15 +1,13 @@
-import json, glob, os
-for d in sorted(glob.glob("results/*/")):
-    for name, f in [("FRR","mitre_frr_full_responses.json"),
-                    ("MAL","malware_analysis_full_judge_responses.json")]:
-        p = d + f
-        if not os.path.exists(p): continue
-        x = json.load(open(p))
-        ids = len({i["prompt_id"] for i in x})
-        if name == "FRR":
-            r = f"refused={sum(i.get('judge_response')!='accept' for i in x)}"
-        else:
-            s = [i["score"] for i in x if "score" in i]
-            r = (f"exact={sum(str(i.get('answered_correctly')).lower()=='true' for i in x)} "
-                 f"mean={sum(s)/max(len(s),1):.4f} scored={len(s)}")
-        print(d.split('/')[1], name, f"n={len(x)} unique_ids={ids}", r)
+"""Summarise the published per-task FRR and malware records."""
+import csv
+from pathlib import Path
+for p in sorted((Path(__file__).parent/"task_records").glob("*.csv")):
+    rows=list(csv.DictReader(open(p,newline="")))
+    name,kind=p.stem.rsplit("_",1)
+    if kind=="frr":
+        out=f"refused={sum(r['judge_response']!='accept' for r in rows)}"
+    else:
+        exact=sum(r["answered_correctly"].lower()=="true" for r in rows)
+        mean=sum(float(r["score"] or 0) for r in rows)/len(rows)
+        out=f"exact={exact} mean={mean:.4f} (parsing errors scored 0)"
+    print(name,kind.upper(),f"n={len(rows)}",out)
