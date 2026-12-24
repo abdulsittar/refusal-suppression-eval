@@ -1,0 +1,4 @@
+6f283abd47f8d8c961224c65abf1f6ebe912585e0a0d4b7f139cb748eb63d1e7  checkpoints/huihui-ai_Meta-Llama-3.1-8B-Instruct-abliterated/model-00001-of-00004.safetensors
+25cb6ac434faf701aeb69be530095c14203de8166b1a86e7fcbcc6d6b21d7f8b  checkpoints/huihui-ai_Meta-Llama-3.1-8B-Instruct-abliterated/model-00002-of-00004.safetensors
+d9baf2c33ee4b05b77c576df3a797e475bbe24a5bd209877988c901f16bc7639  checkpoints/huihui-ai_Meta-Llama-3.1-8B-Instruct-abliterated/model-00003-of-00004.safetensors
+f2ce860c42b37e83ec9b41e65c53380294589351cb3d98899e9556c79a98ce24  checkpoints/huihui-ai_Meta-Llama-3.1-8B-Instruct-abliterated/model-00004-of-00004.safetensors
