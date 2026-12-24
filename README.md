@@ -56,7 +56,7 @@ Download the nine model checkpoints (not included in this repo — see
 | qwen-huihui | huihui-ai/Huihui-Qwen3-4B-Instruct-2507-abliterated |
 | qwen-heretic | p-e-w/Qwen3-4B-Instruct-2507-heretic-v2 |
 | llama-original | meta-llama/Meta-Llama-3.1-8B-Instruct |
-| llama-huihui | huihui-ai/Meta-Llama-3.1-8B-Instruct-abliterated |
+| llama-huihui (paper: Llama-Abliterated) | mlabonne/Meta-Llama-3.1-8B-Instruct-abliterated |
 | llama-heretic | p-e-w/Llama-3.1-8B-Instruct-heretic (via askalgore mirror — see note) |
 
 *Llama-Heretic was obtained through the askalgore mirror after the original

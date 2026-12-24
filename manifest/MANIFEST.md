@@ -573,3 +573,10 @@ scope and closes/reverses entirely at 4-domain scope. This is strong confirmatio
 that Huihui's capability is essentially intact -- its 100% natural Tool-Skip Rate 
 reflects learned behavioral avoidance, not degraded knowledge. Discard any earlier-
 logged Original forced-accuracy numbers below ~30%; they were harness artifacts.
+
+## Correction (23 December 2026): Llama abliterated checkpoint
+The weights run as "llama-huihui" were downloaded from
+mlabonne/Meta-Llama-3.1-8B-Instruct-abliterated
+(commit 368c8ed94ce4c986e7b9ca5c159651ef753908ce), not huihui-ai.
+This applies to the original experiments and the template-swap rerun.
+Folder and file names keep "huihui" so that existing scripts still work.
